@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', ()=> {
+            document.getElementById("themeToggle").addEventListener("click", function () {
+                const cls = document.body.classList;
+                cls.toggle("dark-theme");
+            });
+        });
+    </script>
+
+    <style>
+        body.dark-theme {
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="themeToggle">Toggle Theme</button>
+</body>
+
+</html>

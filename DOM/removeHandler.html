@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            background-color: yellow;
+            font-size: 20px;
+            color: red;
+            padding: 20px;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('move').addEventListener('mousemove', () => {
+                document.getElementById('demo').innerHTML = Math.random();
+                const demo = document.getElementById('demo');
+                demo.removeEventListener('mousemove', () => {
+                    demo.innerText = '';
+                })
+            })
+
+        });
+    </script>
+</head>
+
+<body>
+    <div id="move">
+        <h2>Move me...</h2>
+        <p>
+            <button id="remove" type="button">Remove Listener</button>
+        </p>
+    </div>
+    <p id="demo"></p>
+</body>
+
+</html>

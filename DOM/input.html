@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const handleUpperCase = () => {
+            const fName = document.getElementById('fName');
+            fName.value = fName.value.toUpperCase();
+        }
+        const handleUpperCase1 = () => {
+            const flName = document.getElementById('lName');
+            lName.value = lName.value.toUpperCase();
+        }
+    </script>
+</head>
+<body>
+    <input type="text" id="fName" oninput="handleUpperCase()">
+    <input type="text" id="lName" onchange="handleUpperCase1()">
+</body>
+</html>

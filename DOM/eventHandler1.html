@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const handleSubmit = (event) => {
+            const userName = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (!userName || !password) {
+                const demo = document.getElementById('demo');
+                demo.style.color = 'red';
+                demo.style.fontStyle = 'italic';
+                demo.style.fontSize = '16px';
+                demo.innerHTML = 'Invalid, Please enter username and password';
+                event.preventDefault();
+            } else {
+                const demo = document.getElementById('demo');
+                demo.style.color = 'grenn';
+                demo.style.fontStyle = 'italic';
+                demo.style.fontSize = '16px';
+                demo.innerHTML = 'Submitted successfully..!';
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('loginForm').addEventListener('submit', (event)=> handleSubmit(event))
+        })
+    </script>
+</head>
+
+<body>
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" />
+        <input type="password" id="password" placeholder="Password" />
+        <button type="submit">Login</button>
+    </form>
+    <p id="demo"></p>
+</body>
+
+</html>

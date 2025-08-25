@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DOM Navigation Example</title>
+<style>
+  ul { list-style: none; padding: 0; }
+  li { padding: 8px; cursor: pointer; }
+  .highlight { background-color: yellow; }
+  .parent-highlight { border: 2px solid blue; padding: 10px; }
+  .sibling { background-color: lightgray; }
+</style>
+</head>
+<body>
+
+<h2>Click a fruit to see DOM Navigation in action</h2>
+<ul id="fruitList">
+  <li>Apple</li>
+  <li>Orange</li>
+  <li>Banana</li>
+  <li>Mango</li>
+  <li>Grapes</li>
+</ul>
+
+<script>
+  const fruitList = document.getElementById('fruitList');
+
+  fruitList.addEventListener('click', (event) => {
+    if (event.target.tagName === 'LI') {
+      // Clear previous highlights
+      [...fruitList.children].forEach(li => {
+        li.classList.remove('highlight', 'sibling');
+      });
+      fruitList.classList.remove('parent-highlight');
+
+      // Highlight clicked item
+      const clickedItem = event.target;
+      clickedItem.classList.add('highlight');
+
+      // Highlight parent
+      const parent = clickedItem.parentNode;
+      parent.classList.add('parent-highlight');
+
+      // Highlight previous sibling if exists
+      const prev = clickedItem.previousElementSibling;
+      if (prev) prev.classList.add('sibling');
+
+      // Highlight next sibling if exists
+      const next = clickedItem.nextElementSibling;
+      if (next) next.classList.add('sibling');
+    }
+  });
+</script>
+
+</body>
+</html>
